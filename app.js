@@ -5,6 +5,46 @@ const alarmStatus = document.getElementById('alarmStatus');
 const alarmListEl = document.getElementById('alarmList');
 const modal = document.getElementById('modal');
 const stopBtn = document.getElementById('stopBtn');
+const pokemonLoading = document.getElementById('pokemonLoading');
+const pokemonCard = document.getElementById('pokemonCard');
+const pokemonSprite = document.getElementById('pokemonSprite');
+const pokemonName = document.getElementById('pokemonName');
+const pokemonTypes = document.getElementById('pokemonTypes');
+
+const POKEMON_COUNT = 1025;
+const TYPE_COLORS = {
+  fire: '#FF6D00', water: '#0288D1', grass: '#388E3C', electric: '#F9A825',
+  psychic: '#D81B60', ice: '#00ACC1', dragon: '#4527A0', dark: '#37474F',
+  fairy: '#EC407A', normal: '#78909C', fighting: '#BF360C', flying: '#1565C0',
+  poison: '#6A1B9A', ground: '#E65100', rock: '#5D4037', bug: '#558B2F',
+  ghost: '#311B92', steel: '#546E7A',
+};
+
+async function fetchRandomPokemon() {
+  pokemonLoading.classList.remove('hidden');
+  pokemonCard.classList.add('hidden');
+
+  const id = Math.floor(Math.random() * POKEMON_COUNT) + 1;
+  try {
+    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
+    const data = await res.json();
+
+    const sprite = data.sprites.other['official-artwork'].front_default || data.sprites.front_default;
+    pokemonSprite.src = sprite;
+    pokemonName.textContent = data.name.charAt(0).toUpperCase() + data.name.slice(1);
+
+    pokemonTypes.innerHTML = data.types.map(t => {
+      const type = t.type.name;
+      const color = TYPE_COLORS[type] || '#555';
+      return `<span class="type-badge" style="background:${color}">${type}</span>`;
+    }).join('');
+
+    pokemonLoading.classList.add('hidden');
+    pokemonCard.classList.remove('hidden');
+  } catch (_) {
+    pokemonLoading.textContent = 'ポケモンを取得できませんでした';
+  }
+}
 
 let alarms = [];
 let ringingId = null;
@@ -32,6 +72,7 @@ function checkAlarms(now) {
       ringingId = alarm.id;
       startBeep();
       modal.classList.remove('hidden');
+      fetchRandomPokemon();
     }
   });
 }

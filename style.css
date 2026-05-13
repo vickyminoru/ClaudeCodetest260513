@@ -21,9 +21,9 @@ body {
 
 h1 {
   font-size: 1.4rem;
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: 0.2em;
-  color: #7eb8f7;
+  color: #ef4444;
   margin-bottom: 24px;
 }
 
@@ -160,4 +160,69 @@ button#stopBtn {
 
 button#stopBtn:hover {
   background: #e53935;
+}
+
+.pokemon-display {
+  margin-bottom: 24px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokemon-loading {
+  font-size: 0.9rem;
+  color: #7eb8f7;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.pokemon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.pokemon-card img {
+  width: 130px;
+  height: 130px;
+  image-rendering: auto;
+  filter: drop-shadow(0 0 12px rgba(62, 140, 246, 0.5));
+}
+
+.pokemon-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.pokemon-types {
+  display: flex;
+  gap: 6px;
+}
+
+.type-badge {
+  border-radius: 20px;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  text-transform: uppercase;
+}
+
+.hidden {
+  display: none !important;
 }
