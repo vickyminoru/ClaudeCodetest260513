@@ -121,3 +121,51 @@ stopBtn.addEventListener('click', () => {
 
 setInterval(updateClock, 1000);
 updateClock();
+
+// PokéAPI integration
+const pokemonInput = document.getElementById('pokemonInput');
+const pokemonSearchBtn = document.getElementById('pokemonSearchBtn');
+const pokemonResult = document.getElementById('pokemonResult');
+
+async function fetchPokemon(query) {
+  const name = query.trim().toLowerCase();
+  if (!name) return;
+
+  pokemonResult.classList.remove('hidden');
+  pokemonResult.innerHTML = '<p class="pokemon-loading">読み込み中...</p>';
+
+  try {
+    const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`);
+    if (!res.ok) throw new Error('not found');
+    const data = await res.json();
+
+    const spriteUrl = data.sprites.front_default;
+    const types = data.types.map(t => t.type.name).join(', ');
+    const stats = data.stats.map(s =>
+      `<div class="pokemon-stat">
+        <span class="stat-name">${s.stat.name}</span>
+        <div class="stat-bar-wrap"><div class="stat-bar" style="width:${Math.min(s.base_stat, 255) / 255 * 100}%"></div></div>
+        <span class="stat-val">${s.base_stat}</span>
+      </div>`
+    ).join('');
+
+    pokemonResult.innerHTML = `
+      <div class="pokemon-card">
+        ${spriteUrl ? `<img src="${spriteUrl}" alt="${data.name}" class="pokemon-sprite">` : ''}
+        <div class="pokemon-info">
+          <h3 class="pokemon-name">#${data.id} ${data.name}</h3>
+          <p class="pokemon-types">タイプ: <strong>${types}</strong></p>
+          <p class="pokemon-meta">高さ: ${data.height / 10}m &nbsp;|&nbsp; 重さ: ${data.weight / 10}kg</p>
+        </div>
+        <div class="pokemon-stats">${stats}</div>
+      </div>
+    `;
+  } catch (_) {
+    pokemonResult.innerHTML = '<p class="pokemon-error">ポケモンが見つかりませんでした。</p>';
+  }
+}
+
+pokemonSearchBtn.addEventListener('click', () => fetchPokemon(pokemonInput.value));
+pokemonInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') fetchPokemon(pokemonInput.value);
+});

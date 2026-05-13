@@ -34,6 +34,15 @@
     <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAA..." type="audio/wav">
   </audio>
 
+  <div class="container pokemon-container">
+    <h2 class="pokemon-title">ポケモン検索</h2>
+    <div class="pokemon-search">
+      <input type="text" id="pokemonInput" placeholder="名前またはIDを入力 (例: ditto)" />
+      <button id="pokemonSearchBtn">検索</button>
+    </div>
+    <div id="pokemonResult" class="pokemon-result hidden"></div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
